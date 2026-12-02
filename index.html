@@ -9,10 +9,12 @@
 :root{--bg:#f3f5f8;--card:#fff;--text:#182230;--muted:#687385;--line:#e3e8ef;--accent:#2563eb;--soft:#eff5ff;--danger:#dc2626;--green:#15803d;--shadow:0 8px 24px rgba(20,35,60,.06)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 body.dark{--bg:#0e1420;--card:#171f2d;--text:#edf2f8;--muted:#a0aec0;--line:#2a3546;--soft:#1b2b46;--accent:#79a7ff;--shadow:0 8px 24px rgba(0,0,0,.18)}
-header{background:linear-gradient(135deg,#14243b,#1e3a5f);color:#fff;padding:9px 14px 11px}
-.head{max-width:900px;margin:auto;display:flex;justify-content:space-between;gap:12px;align-items:center}.eyebrow{font-size:11px;letter-spacing:.14em;opacity:.7;font-weight:800}.head h1{font-size:18px;margin:1px 0}.head p{margin:0;color:#c9d6e7;font-size:11px}
-main{max-width:900px;margin:18px auto;padding:0 14px 40px}.top-actions{display:flex;gap:8px;flex-wrap:nowrap;margin-bottom:14px}
-.top-actions button{flex:1 1 0;min-width:0;white-space:nowrap;padding:10px 7px;font-size:clamp(11px,2.5vw,15px)}
+header{background:linear-gradient(135deg,#14243b,#1e3a5f);color:#fff;padding:12px 14px 0;box-shadow:0 5px 18px rgba(10,25,45,.16)}
+.head{max-width:900px;margin:auto;display:flex;justify-content:space-between;gap:12px;align-items:center;padding-bottom:12px}.eyebrow{font-size:11px;letter-spacing:.14em;opacity:.7;font-weight:800}.head h1{font-size:18px;margin:1px 0}.head p{margin:0;color:#c9d6e7;font-size:11px}
+.head .ghost{color:#fff;border-color:rgba(255,255,255,.3)}
+main{max-width:900px;margin:18px auto;padding:0 14px 40px}.top-actions{max-width:900px;margin:0 auto;display:flex;gap:7px;flex-wrap:nowrap;padding:0 0 10px;overflow-x:auto;scrollbar-width:none}.top-actions::-webkit-scrollbar{display:none}
+.top-actions button{flex:1 0 auto;min-width:0;white-space:nowrap;padding:10px 14px;font-size:13px;border-radius:11px 11px 0 0;background:transparent;color:#d8e4f4;border:1px solid transparent;border-bottom:3px solid transparent}
+.top-actions button.secondary{background:transparent;color:#c0cee0}.top-actions button:not(.secondary){background:rgba(255,255,255,.13);color:#fff;border-color:rgba(255,255,255,.16);border-bottom-color:#7db2ff}
 button,.btn{border:0;border-radius:11px;padding:11px 14px;font:inherit;font-weight:700;cursor:pointer;background:var(--accent);color:white}
 button.secondary{background:var(--soft);color:var(--accent)}button.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}button.danger{background:#fff0f0;color:var(--danger)}body.dark button.danger{background:#3b2025}
 button:disabled{opacity:.45;cursor:not-allowed}
@@ -45,7 +47,7 @@ textarea{min-height:76px;resize:vertical}
 .search{margin:10px 0}.empty{text-align:center;color:var(--muted);padding:18px 8px;font-size:13px}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
 @media(max-width:560px){
- main{padding:0 10px 30px}.card{padding:13px}.head h1{font-size:17px}
+ header{padding-left:10px;padding-right:10px}.top-actions{gap:3px}.top-actions button{padding:9px 10px;font-size:12px}main{padding:0 10px 30px}.card{padding:13px}.head h1{font-size:17px}
  .grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}
  .inline-form{grid-template-columns:minmax(0,1.35fr) minmax(60px,.65fr) minmax(60px,.65fr);gap:6px}
  .inline-form button{grid-column:1/-1;width:100%;padding:9px}
@@ -74,15 +76,23 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
 .po-status{font-size:10px;padding:4px 7px;border-radius:20px;background:var(--soft);color:var(--accent);font-weight:800;white-space:nowrap}
 @media(max-width:560px){.po-form{grid-template-columns:1fr 1fr}.po-summary{gap:6px}.po-stat{padding:8px}.po-stat strong{font-size:17px}}
 
-.po-product-block{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}.po-item-row{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:13px}.po-item-row:first-child{border-top:0}.po-item-done{color:var(--green);font-weight:800}
+.po-product-block{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}
+.po-subnav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:7px;margin:0 0 14px;position:sticky;top:0;background:var(--card);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow);z-index:5}
+.po-subnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:66px;padding:8px 4px;border-radius:12px;background:transparent;color:var(--muted);font-size:11px;line-height:1.15;font-weight:750;white-space:nowrap;transition:background .18s,color .18s,transform .18s}
+.po-subnav button .nav-icon{font-size:19px;line-height:1.1}
+.po-subnav button.active{background:linear-gradient(145deg,#183a65,#2563eb);color:#fff;box-shadow:0 5px 12px rgba(37,99,235,.22)}
+body.dark .po-subnav button.active{background:linear-gradient(145deg,#315b91,#477fe0)}
+.po-subnav button:not(.active):hover{background:var(--soft);color:var(--accent)}
+.po-pane.hidden{display:none!important}.po-item-row{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:13px}.po-item-row:first-child{border-top:0}.po-item-done{color:var(--green);font-weight:800}
+@media(max-width:380px){.po-subnav{gap:4px;padding:5px}.po-subnav button{min-height:61px;font-size:10px}.po-subnav button .nav-icon{font-size:18px}}
 </style>
 </head>
 <body>
-<header><div class="head"><div><div class="eyebrow">DAILY REPORT</div><h1>Laporan Produksi</h1><p>Ringkas • Offline-ready • Siap kirim WhatsApp</p></div><button class="ghost" id="themeBtn">☾ Gelap</button></div></header>
-<main>
-<div class="top-actions">
+<header><div class="head"><div><div class="eyebrow">DAILY REPORT</div><h1>Laporan Produksi</h1><p>Ringkas • Offline-ready • Siap kirim WhatsApp</p></div><button class="ghost" id="themeBtn">☾ Gelap</button></div>
+<nav class="top-actions" aria-label="Navigasi utama">
 <button id="reportTab">📝 Laporan</button><button class="secondary" id="poTab">📋 Aktivitas PO</button><button class="secondary" id="historyTab">🗂️ Riwayat</button><button class="secondary" id="productTab">📦 Produk</button>
-</div>
+</nav></header>
+<main>
 <section id="reportView">
 <div class="card">
 <h2><span class="num">1</span> Kop Laporan</h2>
@@ -142,8 +152,8 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
 <div class="card">
 <div class="row between"><h2 style="margin:0">📦 Manajemen Produk</h2><span class="pill" id="groupCount">0 kelompok</span></div>
 <p class="small muted">Buat kelompok, lalu atur item di dalamnya. Buka kelompok untuk melihat dan menambah item.</p>
-<div class="add-inline" style="grid-template-columns:1fr auto">
-<input id="newGroup" placeholder="Nama / kode kelompok, mis. 762423"><button id="createGroup">+ Kelompok</button>
+<div class="add-inline" style="grid-template-columns:1fr 1fr auto">
+<input id="newGroup" placeholder="Nama / kode produk, mis. 762423"><select id="newGroupType"><option>UV Printing</option><option>Hot Printing</option><option>Pad Printing</option></select><button id="createGroup">+ Produk</button>
 </div>
 <div class="search"><input id="searchGroup" placeholder="⌕ Cari kelompok atau item..."></div>
 <div id="groupsList"></div>
@@ -151,35 +161,40 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
 </section>
 
 <section id="poView" class="manager">
- <div class="card"><div class="row between"><h2 style="margin:0">📋 Aktivitas Production Order</h2><span class="pill" id="poCount">0 PO</span></div><p class="small muted">Satu PO dapat memiliki beberapa kode produk dan setiap item memiliki target serta progress sendiri.</p><div class="po-summary"><div class="po-stat"><small>Antrean</small><strong id="poQueueCount">0</strong></div><div class="po-stat"><small>Proses</small><strong id="poProcessCount">0</strong></div><div class="po-stat"><small>Selesai</small><strong id="poDoneCount">0</strong></div></div></div>
- <div class="card"><h2>➕ Tambah PO Baru</h2><div class="po-form"><div><label>Nomor / Kode PO</label><input id="poNumber" placeholder="Contoh: PO-001"></div><div><label>Jenis Printing</label><select id="poType"><option>UV Printing</option><option>Hot Printing</option><option>Pad Printing</option></select></div><div><label>Prioritas</label><select id="poPriority"><option>Normal</option><option>Tinggi</option><option>Urgent</option></select></div><div><label>Tanggal Masuk</label><input id="poStart" type="date"></div><div><label>Deadline</label><input id="poDue" type="date"></div></div>
- <div class="entry" style="margin-top:14px"><strong>Tambah produk dan item</strong><div class="po-form" style="margin-top:10px"><div><label>Kode Produk</label><input id="poProductCode" placeholder="Contoh: 762423"></div><div><label>Nama Item</label><input id="poItemName" placeholder="Contoh: Donal"></div><div><label>Target item (pcs)</label><input id="poItemTarget" type="number" min="1" placeholder="1000"></div><div style="display:flex;align-items:end"><button id="addPOItem" style="width:100%">+ Tambah Item</button></div></div><div id="poDraftList" class="small muted" style="margin-top:10px">Belum ada item ditambahkan.</div></div><button id="addPO" style="width:100%;margin-top:12px">+ Simpan PO</button></div>
- <div class="card"><div class="row between"><h2 style="margin:0">📦 Daftar PO</h2><span class="pill">Monitoring pekerjaan</span></div><input id="poSearch" placeholder="Cari nomor PO / kode produk / item..." style="margin:10px 0"><div class="row" style="flex-wrap:wrap"><select id="poFilter" style="flex:1"><option value="">Semua Status</option><option>Antrean</option><option>Persiapan</option><option>Setting</option><option>Produksi</option><option>QC</option><option>Tertunda</option><option>Selesai</option></select><select id="poTypeFilter" style="flex:1"><option value="">Semua Printing</option><option>UV Printing</option><option>Hot Printing</option><option>Pad Printing</option></select></div><div id="poList"></div></div>
- <div class="card" id="poActivityCard"><h2>🕒 Catat Aktivitas PO</h2><p class="small muted">Pilih PO dan item. Hasil produksi akan menambah progress item; jika target tercapai item otomatis selesai.</p><div class="po-form"><div class="wide"><label>Pilih PO</label><select id="activityPO"></select></div><div class="wide"><label>Pilih Item</label><select id="activityItem"></select></div><div><label>Aktivitas</label><select id="activityType"><option>PO masuk dari PPIC</option><option>Antrean produksi</option><option>Persiapan material</option><option>Setting mesin</option><option>Setting warna</option><option>Setting posisi / jig</option><option>Produksi</option><option>Afkir</option><option>Mesin trouble</option><option>Quality Control</option><option>Serah terima</option><option>Lainnya</option></select></div><div><label>Status PO setelah aktivitas</label><select id="activityStatus"><option>Antrean</option><option>Persiapan</option><option>Setting</option><option>Produksi</option><option>QC</option><option>Tertunda</option></select></div><div><label>Jumlah (pcs)</label><input id="activityQty" type="number" min="0" placeholder="Opsional"></div><div><label>Waktu aktivitas</label><input id="activityTime" type="datetime-local"></div><div class="wide"><label>Catatan / keterangan</label><textarea id="activityNote" placeholder="Catatan aktivitas..."></textarea></div><div class="wide"><button id="saveActivity" style="width:100%">Simpan Aktivitas</button></div></div></div>
- <div class="card"><div class="row between"><h2 style="margin:0">📚 Detail & Timeline PO</h2><span class="pill" id="selectedPOLabel">Belum dipilih</span></div><div id="poTimeline"><div class="empty">Pilih PO dari daftar untuk melihat detailnya.</div></div></div>
+ <nav class="po-subnav" id="poSubnav" aria-label="Navigasi Aktivitas PO"><button type="button" data-popane="list" class="active"><span class="nav-icon">📦</span><span>Daftar PO</span></button><button type="button" data-popane="add"><span class="nav-icon">＋</span><span>Tambah PO</span></button><button type="button" data-popane="activity"><span class="nav-icon">🕒</span><span>Aktivitas</span></button><button type="button" data-popane="timeline"><span class="nav-icon">📚</span><span>Detail PO</span></button></nav>
+ <div class="po-pane" data-pane="list">
+  <div class="card"><div class="row between"><h2 style="margin:0">📋 Aktivitas Production Order</h2><span class="pill" id="poCount">0 PO</span></div><p class="small muted">Satu PO dapat memiliki beberapa kode produk dan setiap item memiliki target serta progress sendiri.</p><div class="po-summary"><div class="po-stat"><small>Antrean</small><strong id="poQueueCount">0</strong></div><div class="po-stat"><small>Proses</small><strong id="poProcessCount">0</strong></div><div class="po-stat"><small>Selesai</small><strong id="poDoneCount">0</strong></div></div></div>
+  <div class="card"><div class="row between"><h2 style="margin:0">📦 Daftar PO</h2><span class="pill">Monitoring pekerjaan</span></div><input id="poSearch" placeholder="Cari nomor PO / kode produk / item..." style="margin:10px 0"><div class="row" style="flex-wrap:wrap"><select id="poFilter" style="flex:1"><option value="">Semua Status</option><option>Antrean</option><option>Persiapan</option><option>Setting</option><option>Produksi</option><option>QC</option><option>Tertunda</option><option>Selesai</option></select><select id="poTypeFilter" style="flex:1"><option value="">Semua Printing</option><option>UV Printing</option><option>Hot Printing</option><option>Pad Printing</option></select></div><div id="poList"></div></div>
+ </div>
+ <div class="po-pane hidden" data-pane="add">
+  <div class="card"><h2>➕ Tambah PO Baru</h2><div class="po-form"><div><label>Nomor / Kode PO</label><input id="poNumber" placeholder="Contoh: PO-001"></div><div><label>Jenis Printing</label><select id="poType"><option>UV Printing</option><option>Hot Printing</option><option>Pad Printing</option></select></div><div><label>Prioritas</label><select id="poPriority"><option>Normal</option><option>Tinggi</option><option>Urgent</option></select></div><div><label>Tanggal Masuk</label><input id="poStart" type="date"></div><div><label>Deadline</label><input id="poDue" type="date"></div></div>
+   <div class="entry" style="margin-top:14px"><strong>Tambah produk dan item</strong><div class="po-form" style="margin-top:10px"><div><label>Kode Produk</label><select id="poProductCode"></select></div><div><label>Nama Item</label><select id="poItemName"></select></div><div><label>Target item (pcs)</label><input id="poItemTarget" type="number" min="1" placeholder="1000"></div><div style="display:flex;align-items:end"><button id="addPOItem" style="width:100%">+ Tambah Item</button></div></div><p class="small muted" style="margin:8px 0 0">Pilihan diambil otomatis dari menu Produk. Jika kode atau item belum ada, tambahkan dulu di menu Produk.</p><div id="poDraftList" class="small muted" style="margin-top:10px">Belum ada item ditambahkan.</div></div><button id="addPO" style="width:100%;margin-top:12px">+ Simpan PO</button></div>
+ </div>
+ <div class="po-pane hidden" data-pane="activity"><div class="card" id="poActivityCard"><h2>🕒 Catat Aktivitas PO</h2><p class="small muted">Catat aktivitas selain hasil produksi dan afkir. Progress hasil produksi diambil otomatis dari menu Laporan.</p><div class="po-form"><div class="wide"><label>Pilih PO</label><select id="activityPO"></select></div><div class="wide"><label>Pilih Item</label><select id="activityItem"></select></div><div><label>Aktivitas</label><select id="activityType"><option>PO masuk dari PPIC</option><option>Antrean produksi</option><option>Persiapan material</option><option>Setting mesin</option><option>Setting warna</option><option>Setting posisi / jig</option><option>Produksi</option><option>Afkir</option><option>Mesin trouble</option><option>Quality Control</option><option>Serah terima</option><option>Lainnya</option></select></div><div><label>Status PO setelah aktivitas</label><select id="activityStatus"><option>Antrean</option><option>Persiapan</option><option>Setting</option><option>Produksi</option><option>QC</option><option>Tertunda</option></select></div><div><label>Jumlah (pcs)</label><input id="activityQty" type="number" min="0" placeholder="Opsional"></div><div><label>Waktu aktivitas</label><input id="activityTime" type="datetime-local"></div><div class="wide"><label>Catatan / keterangan</label><textarea id="activityNote" placeholder="Catatan aktivitas..."></textarea></div><div class="wide"><button id="saveActivity" style="width:100%">Simpan Aktivitas</button></div></div></div></div>
+ <div class="po-pane hidden" data-pane="timeline"><div class="card"><div class="row between"><h2 style="margin:0">📚 Detail & Timeline PO</h2><span class="pill" id="selectedPOLabel">Belum dipilih</span></div><div id="poTimeline"><div class="empty">Pilih PO dari daftar untuk melihat detailnya.</div></div></div></div>
 </section>
 
 <footer>Daily Report • Data disimpan di perangkat ini</footer>
 </main>
 <script>
 const $=id=>document.getElementById(id);
-const defaultGroups=[
- {name:"762423",items:["Treasure (L)","Goofy (L)","Goofy (R)","Mickey Double (R)"]},
- {name:"762424",items:["Treasure (R)","Goofy (L)","Goofy (R)"]},
- {name:"762425",items:["Mickey (L)","Mickey (R)"]}
-];
-let groups=JSON.parse(localStorage.getItem("dr_groups")||"null")||defaultGroups;
+const defaultGroups=[];
+// Versi penyimpanan baru agar data lama tidak ikut terbaca.
+let groups=JSON.parse(localStorage.getItem("dr_groups_v2")||"null")||defaultGroups;
 let productions=[],rejects=[],header="UV Printing",openedGroup=groups[0]?.name||"",activeView="report";
-let history=JSON.parse(localStorage.getItem("dr_history")||"[]");
-let poRecords=JSON.parse(localStorage.getItem("dr_po_records")||"[]");
+let history=JSON.parse(localStorage.getItem("dr_history_v2")||"[]");
+let poRecords=JSON.parse(localStorage.getItem("dr_po_records_v2")||"[]");
 let selectedPOId=null, poDraft=[];
 // Upgrade records created by earlier versions while keeping their existing progress.
 poRecords.forEach(p=>{if(!Array.isArray(p.products)){p.products=[{code:p.product||"Produk",items:[{name:p.product||"Item",target:Number(p.target||0),done:Number(p.done||0),reject:Number(p.reject||0),status:(Number(p.done||0)>=Number(p.target||0)&&Number(p.target||0)>0)?"Selesai":"Proses"}]}];} });
-const savePO=()=>localStorage.setItem("dr_po_records",JSON.stringify(poRecords));
+const savePO=()=>localStorage.setItem("dr_po_records_v2",JSON.stringify(poRecords));
 function fmtDateTime(v){if(!v)return "-";const d=new Date(v);return d.toLocaleString("id-ID",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});}
 function poTotals(p){const items=(p.products||[]).flatMap(x=>x.items||[]);return {target:items.reduce((a,x)=>a+Number(x.target||0),0),done:items.reduce((a,x)=>a+Number(x.done||0),0),reject:items.reduce((a,x)=>a+Number(x.reject||0),0),items,complete:items.length>0&&items.every(x=>Number(x.done||0)>=Number(x.target||0))};}
 function poItemLabel(code,it){return `${code} · ${it.name} (${Number(it.done||0).toLocaleString("id-ID")}/${Number(it.target||0).toLocaleString("id-ID")})`;}
 function renderPODraft(){ $("poDraftList").innerHTML=poDraft.length?poDraft.map((g,i)=>`<div class="po-product-block"><strong>Kode Produk: ${esc(g.code)}</strong>${g.items.map((it,j)=>`<div class="po-item-row"><span>${esc(it.name)} · Target ${Number(it.target).toLocaleString("id-ID")} pcs</span><button class="danger" data-draftdel="${i}:${j}" style="padding:4px 8px">×</button></div>`).join("")}</div>`).join(""):'Belum ada item ditambahkan.'; }
+function refreshPOProductOptions(){const old=$("poProductCode").value,type=$("poType").value,available=groups.filter(g=>!g.type||g.type===type);$("poProductCode").innerHTML=available.map(g=>`<option value="${esc(g.name)}">${esc(g.name)}</option>`).join("")||'<option value="">Belum ada produk untuk jenis printing ini</option>';if(available.some(g=>g.name===old))$("poProductCode").value=old;renderPOProductItems();}
+function renderPOProductItems(){const g=groups.find(x=>x.name===$("poProductCode").value);$("poItemName").innerHTML=(g?.items||[]).map(i=>`<option value="${esc(i)}">${esc(i)}</option>`).join("")||'<option value="">Tidak ada item di produk ini</option>';}
+
 function renderPO(){
  const q=($("poSearch").value||"").toLowerCase(),status=$("poFilter").value,type=$("poTypeFilter").value;
  $("poCount").textContent=poRecords.length+" PO";$("poQueueCount").textContent=poRecords.filter(p=>p.status==="Antrean").length;$("poProcessCount").textContent=poRecords.filter(p=>!['Antrean','Selesai'].includes(p.status)).length;$("poDoneCount").textContent=poRecords.filter(p=>p.status==="Selesai").length;
@@ -192,10 +207,11 @@ function renderPO(){
 }
 function renderActivityItems(){const p=poRecords.find(x=>x.id===Number($("activityPO").value));if(!p){$("activityItem").innerHTML='<option value="">Pilih PO</option>';return;}const opts=[];(p.products||[]).forEach((g,gi)=>g.items.forEach((it,ii)=>{if(it.status!=='Selesai')opts.push(`<option value="${gi}:${ii}">${esc(poItemLabel(g.code,it))}</option>`);}));$("activityItem").innerHTML=opts.join('')||'<option value="">Semua item sudah selesai</option>';}
 function renderPOTimeline(){const p=poRecords.find(x=>x.id===selectedPOId);$("selectedPOLabel").textContent=p?p.number:'Belum dipilih';if(!p){$("poTimeline").innerHTML='<div class="empty">Pilih PO dari daftar untuk melihat detailnya.</div>';return;}const t=poTotals(p),pct=t.target?Math.min(100,Math.round(t.done/t.target*100)):0,logs=(p.logs||[]).slice().sort((a,b)=>new Date(b.time)-new Date(a.time));$("poTimeline").innerHTML=`<div class="po-card"><div class="po-code">${esc(p.number)} · ${esc(p.status)}</div><div class="po-meta">${esc(p.type)} · Target gabungan ${t.target.toLocaleString('id-ID')} pcs</div><div class="po-summary"><div class="po-stat"><small>Target</small><strong>${t.target.toLocaleString('id-ID')}</strong></div><div class="po-stat"><small>Hasil</small><strong>${t.done.toLocaleString('id-ID')}</strong></div><div class="po-stat"><small>Afkir</small><strong>${t.reject.toLocaleString('id-ID')}</strong></div></div><div class="po-progress"><span style="width:${pct}%"></span></div><small class="muted">Progress keseluruhan ${pct}%</small>${p.products.map(g=>`<div class="po-product-block"><strong>Kode Produk: ${esc(g.code)}</strong>${g.items.map(it=>`<div class="po-item-row"><span>${esc(it.name)}<br><small class="muted">Target ${Number(it.target).toLocaleString('id-ID')} · Hasil ${Number(it.done||0).toLocaleString('id-ID')} · Afkir ${Number(it.reject||0).toLocaleString('id-ID')}</small></span><span class="${it.status==='Selesai'?'po-item-done':''}">${it.status==='Selesai'?'✓ Selesai':'Proses'}</span></div>`).join('')}</div>`).join('')}</div>`+(logs.length?logs.map(l=>`<div class="po-log"><div class="po-log-title">${esc(l.activity)}${l.item?' · '+esc(l.item):''} ${l.qty?`· ${Number(l.qty).toLocaleString('id-ID')} pcs`:''}</div><div class="po-log-meta">${fmtDateTime(l.time)} · Status PO: ${esc(l.status||p.status)}</div>${l.note?`<div class="po-log-note">${esc(l.note)}</div>`:''}</div>`).join(''):'<div class="empty">Belum ada aktivitas tercatat.</div>');}
-function selectPO(id){selectedPOId=Number(id);$("activityPO").value=String(id);renderActivityItems();renderPOTimeline();$("poActivityCard").scrollIntoView({behavior:'smooth',block:'start'});}
+function showPOPane(v){document.querySelectorAll("[data-pane]").forEach(el=>el.classList.toggle("hidden",el.dataset.pane!==v));document.querySelectorAll("[data-popane]").forEach(el=>el.classList.toggle("active",el.dataset.popane===v));}
+function selectPO(id){selectedPOId=Number(id);$("activityPO").value=String(id);renderActivityItems();renderPOTimeline();showPOPane("timeline");}
 
-const save=()=>localStorage.setItem("dr_groups",JSON.stringify(groups));
-const saveHistory=()=>localStorage.setItem("dr_history",JSON.stringify(history));
+const save=()=>localStorage.setItem("dr_groups_v2",JSON.stringify(groups));
+const saveHistory=()=>localStorage.setItem("dr_history_v2",JSON.stringify(history));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function groupOptions(){return groups.map(g=>`<option value="${esc(g.name)}">${esc(g.name)}</option>`).join("")}
 function refreshSelects(){
@@ -209,14 +225,43 @@ function updateItems(){
  const g=groups.find(x=>x.name===$("prodGroup").value);
  $("prodItem").innerHTML=(g?.items||[]).map(i=>`<option>${esc(i)}</option>`).join("")||'<option value="">Tambah item di Produk & Item</option>';
 }
+function applyReportToPO(record,sign=1){
+ // Progress PO diisi otomatis berdasarkan kode produk + nama item; PO diproses FIFO (yang lebih dulu dibuat).
+ if(sign>0){
+  const candidates=[];
+  poRecords.slice().sort((a,b)=>(a.createdAt||a.id||0)-(b.createdAt||b.id||0)).forEach(p=>{
+   if(p.status==='Selesai')return;
+   (p.products||[]).forEach((g,gi)=>{if(g.code!==record.group)return;(g.items||[]).forEach((it,ii)=>{
+    if(it.name===record.item&&Number(it.done||0)<Number(it.target||0))candidates.push({p,gi,ii,it,room:Math.max(0,Number(it.target||0)-Number(it.done||0))});
+   });});
+  });
+  let remaining=Number(record.qty||0),rejectRemaining=Number(record.reject||0);record.poRefs=[];
+  for(let n=0;n<candidates.length&&remaining>0;n++){
+   const c=candidates[n],amount=Math.min(remaining,c.room),rej=(n===candidates.length-1||amount===remaining)?rejectRemaining:Math.round(Number(record.reject||0)*amount/Math.max(1,Number(record.qty||0)));
+   c.it.done=Number(c.it.done||0)+amount;c.it.reject=Number(c.it.reject||0)+rej;c.it.status=c.it.done>=Number(c.it.target||0)?'Selesai':'Proses';
+   c.p.logs=c.p.logs||[];c.p.logs.push({id:Date.now()+n,activity:'Hasil dari Laporan Produksi',item:c.p.number+' · '+c.p.products[c.gi].code+' · '+c.it.name,qty:amount,note:`Afkir: ${rej} pcs`,time:new Date().toISOString().slice(0,16),status:c.p.status});
+   record.poRefs.push({pid:c.p.id,gi:c.gi,ii:c.ii,qty:amount,reject:rej});remaining-=amount;rejectRemaining-=rej;
+  }
+  record.poRefs.forEach(ref=>{const p=poRecords.find(x=>x.id===ref.pid);if(!p)return;const t=poTotals(p);if(t.complete){p.status='Selesai';const next=poRecords.filter(x=>x.id!==p.id&&x.status==='Antrean').sort((a,b)=>(a.createdAt||0)-(b.createdAt||0))[0];if(next)next.status='Persiapan';}else if(p.status==='Antrean'||p.status==='Selesai')p.status='Produksi';});
+ }else{
+  (record.poRefs||[]).forEach((ref,n)=>{const p=poRecords.find(x=>x.id===ref.pid),it=p?.products?.[ref.gi]?.items?.[ref.ii];if(!p||!it)return;it.done=Math.max(0,Number(it.done||0)-Number(ref.qty||0));it.reject=Math.max(0,Number(it.reject||0)-Number(ref.reject||0));it.status=it.done>=Number(it.target||0)?'Selesai':'Proses';p.logs=p.logs||[];p.logs.push({id:Date.now()+n,activity:'Koreksi penghapusan hasil laporan',item:p.products[ref.gi].code+' · '+it.name,qty:-Number(ref.qty||0),note:`Afkir: -${Number(ref.reject||0)} pcs`,time:new Date().toISOString().slice(0,16),status:p.status});if(p.status==='Selesai'&&!poTotals(p).complete)p.status='Produksi';});
+ }
+ savePO();
+}
 function renderGroups(){
  const q=$("searchGroup").value.toLowerCase();
- $("groupCount").textContent=groups.length+" kelompok";
- $("groupsList").innerHTML=groups.filter(g=>(g.name+" "+g.items.join(" ")).toLowerCase().includes(q)).map(g=>{
- const open=openedGroup===g.name;
- const visibleItems=g.items.filter(i=>(g.name+" "+i).toLowerCase().includes(q));
- return `<div class="group-card"><div class="group-toggle" data-open="${esc(g.name)}"><div><div class="group-title">${esc(g.name)}</div><div class="group-meta">${g.items.length} item</div></div><div class="row"><button class="ghost" data-rename="${esc(g.name)}" style="padding:6px 9px">Edit</button><span>${open?"⌃":"⌄"}</span></div></div>${open?`<div class="group-body">${visibleItems.map((it)=>`<div class="group-item"><span>${esc(it)}</span><button class="ghost" data-delitem="${esc(g.name)}||${esc(it)}" style="padding:5px 8px">Hapus</button></div>`).join("")||'<div class="empty">Belum ada item</div>'}<div class="add-inline"><input id="item-${encodeURIComponent(g.name)}" placeholder="Nama item baru"><button data-additem="${esc(g.name)}">+ Tambah Item</button></div></div>`:""}</div>`;
- }).join("")||'<div class="empty">Belum ada kelompok yang cocok.</div>';
+ $("groupCount").textContent=groups.length+" produk";
+ const types=["UV Printing","Hot Printing","Pad Printing","Belum ditentukan"];
+ const matching=groups.filter(g=>(g.name+" "+(g.type||"Belum ditentukan")+" "+g.items.join(" ")).toLowerCase().includes(q));
+ $("groupsList").innerHTML=types.map(type=>{
+  const list=matching.filter(g=>(g.type||"Belum ditentukan")===type);
+  if(!list.length)return "";
+  return `<div class="product-type-section"><div class="product-type-heading">${esc(type)} <span class="pill">${list.length} produk</span></div>${list.map(g=>{
+   const open=openedGroup===g.name;
+   const visibleItems=g.items.filter(i=>(g.name+" "+i).toLowerCase().includes(q));
+   return `<div class="group-card"><div class="group-toggle" data-open="${esc(g.name)}"><div><div class="group-title">${esc(g.name)}</div><div class="group-meta">${g.items.length} item · ${esc(g.type||"Jenis belum ditentukan")}</div></div><div class="row"><button class="ghost" data-rename="${esc(g.name)}" style="padding:6px 9px">Edit</button><span>${open?"⌃":"⌄"}</span></div></div>${open?`<div class="group-body"><label>Jenis Printing</label><select data-grouptype="${esc(g.name)}"><option ${g.type==="UV Printing"?"selected":""}>UV Printing</option><option ${g.type==="Hot Printing"?"selected":""}>Hot Printing</option><option ${g.type==="Pad Printing"?"selected":""}>Pad Printing</option></select>${visibleItems.map(it=>`<div class="group-item"><span>${esc(it)}</span><button class="ghost" data-delitem="${esc(g.name)}||${esc(it)}" style="padding:5px 8px">Hapus</button></div>`).join("")||'<div class="empty">Belum ada item</div>'}<div class="add-inline"><input id="item-${encodeURIComponent(g.name)}" placeholder="Nama item baru"><button data-additem="${esc(g.name)}">+ Tambah Item</button></div></div>`:""}</div>`;
+  }).join("")}</div>`;
+ }).join("")||'<div class="empty">Belum ada produk yang cocok.</div>';
 }
 function renderProduction(){
  $("productionList").innerHTML=productions.map((p,n)=>`<div class="record"><div><strong>${esc(p.item)}</strong><small>${esc(p.group)}</small></div><div class="row"><span class="pill">${p.qty} hasil</span><span class="pill">${p.reject} reject</span><button class="danger" data-delprod="${n}" style="padding:6px 9px">×</button></div></div>`).join("")||'<div class="empty">Belum ada hasil produksi.</div>';
@@ -312,19 +357,23 @@ function saveCurrentReport(){
 function showView(v){activeView=v;$("reportView").classList.toggle("hidden",v!=="report");$("historyView").classList.toggle("show",v==="history");$("managerView").classList.toggle("show",v==="manager");$("poView").classList.toggle("show",v==="po");$("reportTab").className=v==="report"?"":"secondary";$("historyTab").className=v==="history"?"":"secondary";$("productTab").className=v==="manager"?"":"secondary";$("poTab").className=v==="po"?"":"secondary";if(v==="manager")renderGroups();if(v==="history")renderHistory();if(v==="po")renderPO()}
 $("reportTab").onclick=()=>showView("report");$("historyTab").onclick=()=>showView("history");$("productTab").onclick=()=>showView("manager");
 $("poTab").onclick=()=>showView("po");
-$("addPOItem").onclick=()=>{const code=$("poProductCode").value.trim(),name=$("poItemName").value.trim(),target=Number($("poItemTarget").value||0);if(!code||!name||target<=0){alert('Isi kode produk, nama item, dan target lebih dari 0.');return;}let g=poDraft.find(x=>x.code.toLowerCase()===code.toLowerCase());if(!g){g={code,items:[]};poDraft.push(g);}if(g.items.some(x=>x.name.toLowerCase()===name.toLowerCase())){alert('Item tersebut sudah ada pada kode produk ini.');return;}g.items.push({name,target,done:0,reject:0,status:'Proses'});$("poItemName").value='';$("poItemTarget").value='';renderPODraft();};
+$("poProductCode").onchange=renderPOProductItems;
+$("poType").onchange=refreshPOProductOptions;
+$("addPOItem").onclick=()=>{const code=$("poProductCode").value,item=$("poItemName").value,target=Number($("poItemTarget").value||0);if(!code||!item||target<=0){alert('Pilih kode produk dan item dari daftar Produk, lalu isi target.');return;}let g=poDraft.find(x=>x.code===code);if(!g){g={code,items:[]};poDraft.push(g);}if(g.items.some(x=>x.name===item)){alert('Item tersebut sudah ditambahkan ke PO ini.');return;}g.items.push({name:item,target,done:0,reject:0,status:'Proses'});$("poItemTarget").value='';renderPODraft();};
 $("addPO").onclick=()=>{const number=$("poNumber").value.trim();if(!number||!poDraft.length){alert('Isi nomor PO dan tambahkan minimal satu item.');return;}if(poRecords.some(p=>p.number.toLowerCase()===number.toLowerCase())){alert('Nomor PO sudah terdaftar.');return;}const p={id:Date.now(),number,products:JSON.parse(JSON.stringify(poDraft)),type:$("poType").value,priority:$("poPriority").value,start:$("poStart").value,due:$("poDue").value,status:poRecords.some(x=>x.status!=='Selesai')?'Antrean':'Persiapan',logs:[],createdAt:Date.now()};poRecords.push(p);if(!poRecords.some(x=>x.id!==p.id&&x.status!=='Selesai'))p.status='Persiapan';selectedPOId=p.id;poDraft=[];$("poNumber").value='';$("poProductCode").value='';renderPODraft();savePO();renderPO();alert('PO berhasil ditambahkan.');};
-$("saveActivity").onclick=()=>{const p=poRecords.find(x=>x.id===Number($("activityPO").value));if(!p){alert('Pilih PO terlebih dahulu.');return;}const activity=$("activityType").value,qty=Number($("activityQty").value||0),note=$("activityNote").value.trim(),time=$("activityTime").value||new Date().toISOString().slice(0,16),parts=$("activityItem").value.split(':'),gi=Number(parts[0]),ii=Number(parts[1]),g=p.products[gi],it=g&&g.items[ii];if(['Produksi','Afkir'].includes(activity)&&(!it||qty<=0)){alert('Pilih item yang belum selesai dan isi jumlah pcs.');return;}if(activity==='Produksi'){it.done=Number(it.done||0)+qty;it.status=it.done>=Number(it.target)?'Selesai':'Proses';}if(activity==='Afkir')it.reject=Number(it.reject||0)+qty;p.status=$("activityStatus").value;p.logs=p.logs||[];p.logs.push({id:Date.now(),activity,item:it?g.code+' · '+it.name:'',qty,note,time,status:p.status});const totals=poTotals(p);if(totals.complete){p.status='Selesai';const next=poRecords.filter(x=>x.id!==p.id&&x.status==='Antrean').sort((a,b)=>(a.createdAt||0)-(b.createdAt||0))[0];if(next){next.status='Persiapan';selectedPOId=next.id;alert('Semua item pada '+p.number+' selesai. PO berikutnya '+next.number+' otomatis dipindahkan ke Persiapan.');}else{selectedPOId=p.id;alert('Semua item pada '+p.number+' sudah selesai.');}}else selectedPOId=p.id;savePO();$("activityQty").value='';$("activityNote").value='';renderPO();if(selectedPOId)$("activityPO").value=String(selectedPOId);renderActivityItems();};
+$("saveActivity").onclick=()=>{const p=poRecords.find(x=>x.id===Number($("activityPO").value));if(!p){alert('Pilih PO terlebih dahulu.');return;}const activity=$("activityType").value,qty=Number($("activityQty").value||0),note=$("activityNote").value.trim(),time=$("activityTime").value||new Date().toISOString().slice(0,16),parts=$("activityItem").value.split(':'),gi=Number(parts[0]),ii=Number(parts[1]),g=p.products[gi],it=g&&g.items[ii];if(['Produksi','Afkir'].includes(activity)){alert('Hasil Produksi dan Afkir untuk progress PO sekarang diambil dari menu Laporan > Hasil Produksi. Gunakan menu ini untuk aktivitas lainnya saja.');return;}if(activity==='Produksi'){it.done=Number(it.done||0)+qty;it.status=it.done>=Number(it.target)?'Selesai':'Proses';}if(activity==='Afkir')it.reject=Number(it.reject||0)+qty;p.status=$("activityStatus").value;p.logs=p.logs||[];p.logs.push({id:Date.now(),activity,item:it?g.code+' · '+it.name:'',qty,note,time,status:p.status});const totals=poTotals(p);if(totals.complete){p.status='Selesai';const next=poRecords.filter(x=>x.id!==p.id&&x.status==='Antrean').sort((a,b)=>(a.createdAt||0)-(b.createdAt||0))[0];if(next){next.status='Persiapan';selectedPOId=next.id;alert('Semua item pada '+p.number+' selesai. PO berikutnya '+next.number+' otomatis dipindahkan ke Persiapan.');}else{selectedPOId=p.id;alert('Semua item pada '+p.number+' sudah selesai.');}}else selectedPOId=p.id;savePO();$("activityQty").value='';$("activityNote").value='';renderPO();if(selectedPOId)$("activityPO").value=String(selectedPOId);renderActivityItems();};
 $("poSearch").oninput=renderPO;$("poFilter").onchange=renderPO;$("poTypeFilter").onchange=renderPO;
 $("activityPO").onchange=()=>{selectedPOId=Number($("activityPO").value)||null;renderActivityItems();renderPOTimeline()};
+$("prodGroup").onchange=updateItems;
 $("activityType").onchange=()=>{if($("activityType").value==="Produksi")$("activityStatus").value="Produksi";if($("activityType").value==="Mesin trouble")$("activityStatus").value="Tertunda";};
 const nowLocal=new Date(Date.now()-new Date().getTimezoneOffset()*60000);$("activityTime").value=nowLocal.toISOString().slice(0,16);
 $("poStart").value=new Date().toLocaleDateString("en-CA");
 document.addEventListener("click",e=>{
- const t=e.target;
+ const t=e.target.closest("[data-popane]")||e.target;
+ if(t.dataset.popane){showPOPane(t.dataset.popane);return;}
  if(t.dataset.draftdel){const [a,b]=t.dataset.draftdel.split(":").map(Number);poDraft[a].items.splice(b,1);if(!poDraft[a].items.length)poDraft.splice(a,1);renderPODraft()}
  if(t.dataset.selectpo)selectPO(t.dataset.selectpo);
- if(t.dataset.quickpo){selectPO(t.dataset.quickpo);$("activityNote").focus();}
+ if(t.dataset.quickpo){selectedPOId=Number(t.dataset.quickpo);$("activityPO").value=String(selectedPOId);renderActivityItems();renderPOTimeline();showPOPane("activity");$("activityNote").focus();}
  if(t.dataset.deletepo){const p=poRecords.find(x=>x.id===Number(t.dataset.deletepo));if(p&&confirm("Hapus PO "+p.number+" beserta seluruh timeline aktivitasnya?")){poRecords=poRecords.filter(x=>x.id!==p.id);if(selectedPOId===p.id)selectedPOId=null;savePO();renderPO();}}
 });
 
@@ -332,22 +381,23 @@ $("prodGroup").onchange=updateItems;
 $("addProduction").onclick=()=>{
  const g=$("prodGroup").value,item=$("prodItem").value,qty=$("prodQty").value,reject=$("prodReject").value||0;
  if(!g||!item||qty===""){alert("Pilih kelompok dan item, lalu isi hasil produksi.");return}
- productions.push({group:g,item,qty:Number(qty),reject:Number(reject)});
- $("prodQty").value="";$("prodReject").value="";renderProduction();$("prodQty").focus();
+ const rec={group:g,item,qty:Number(qty),reject:Number(reject),poRefs:[]};applyReportToPO(rec,1);productions.push(rec);
+ $("prodQty").value="";$("prodReject").value="";renderProduction();renderPO();$("prodQty").focus();
 };
 document.addEventListener("click",e=>{
  const t=e.target;
  if(t.dataset.open){openedGroup=openedGroup===t.dataset.open?"":t.dataset.open;renderGroups()}
- if(t.dataset.additem){const g=groups.find(x=>x.name===t.dataset.additem),input=$("item-"+encodeURIComponent(t.dataset.additem)),name=input.value.trim();if(!name)return;if(g.items.some(x=>x.toLowerCase()===name.toLowerCase())){alert("Item sudah ada.");return}g.items.push(name);save();renderGroups();refreshSelects()}
- if(t.dataset.delitem){const [gn,...rest]=t.dataset.delitem.split("||"),it=rest.join("||"),g=groups.find(x=>x.name===gn);if(g&&confirm("Hapus item "+it+"?")){g.items=g.items.filter(x=>x!==it);save();renderGroups();refreshSelects()}}
- if(t.dataset.rename){const old=t.dataset.rename,name=prompt("Ubah nama kelompok:",old);if(name&&name.trim()&&name.trim()!==old){groups.find(g=>g.name===old).name=name.trim();if(openedGroup===old)openedGroup=name.trim();save();renderGroups();refreshSelects()}}
- if(t.dataset.delprod!==undefined){productions.splice(Number(t.dataset.delprod),1);renderProduction()}
+ if(t.dataset.additem){const g=groups.find(x=>x.name===t.dataset.additem),input=$("item-"+encodeURIComponent(t.dataset.additem)),name=input.value.trim();if(!name)return;if(g.items.some(x=>x.toLowerCase()===name.toLowerCase())){alert("Item sudah ada.");return}g.items.push(name);save();renderGroups();refreshSelects();refreshPOProductOptions()}
+ if(t.dataset.delitem){const [gn,...rest]=t.dataset.delitem.split("||"),it=rest.join("||"),g=groups.find(x=>x.name===gn);if(g&&confirm("Hapus item "+it+"?")){g.items=g.items.filter(x=>x!==it);save();renderGroups();refreshSelects();refreshPOProductOptions()}}
+ if(t.dataset.rename){const old=t.dataset.rename,name=prompt("Ubah nama kelompok:",old);if(name&&name.trim()&&name.trim()!==old){groups.find(g=>g.name===old).name=name.trim();if(openedGroup===old)openedGroup=name.trim();save();renderGroups();refreshSelects();refreshPOProductOptions()}}
+ if(t.dataset.delprod!==undefined){const removed=productions.splice(Number(t.dataset.delprod),1)[0];if(removed)applyReportToPO(removed,-1);renderProduction();renderPO()}
  if(t.dataset.viewhistory){const el=$("history-detail-"+t.dataset.viewhistory);el.classList.toggle("hidden")}
  if(t.dataset.delhistory){if(confirm("Hapus laporan ini dari riwayat?")){history=history.filter(h=>h.id!==Number(t.dataset.delhistory));saveHistory();renderHistory()}}
  if(t.dataset.loadhistory){const h=history.find(x=>x.id===Number(t.dataset.loadhistory));if(h&&confirm("Muat laporan ini ke form? Data laporan yang sedang dibuat akan diganti.")){ $("date").value=h.date;$("shift").value=h.shift;$("people").value=h.people;$("hours").value=h.hours;$("notes").value=h.notes;header=h.header;productions=JSON.parse(JSON.stringify(h.productions));rejects=JSON.parse(JSON.stringify(h.rejects));[...$("headerChoices").children].forEach(b=>b.classList.toggle("active",b.dataset.value===header));renderProduction();showView("report")}}
 });
-$("createGroup").onclick=()=>{const name=$("newGroup").value.trim();if(!name)return;if(groups.some(g=>g.name.toLowerCase()===name.toLowerCase())){alert("Kelompok sudah ada.");return}groups.push({name,items:[]});openedGroup=name;$("newGroup").value="";save();renderGroups();refreshSelects()};
+$("createGroup").onclick=()=>{const name=$("newGroup").value.trim();if(!name)return;if(groups.some(g=>g.name.toLowerCase()===name.toLowerCase())){alert("Produk sudah ada.");return}groups.push({name,type:$("newGroupType").value,items:[]});openedGroup=name;$("newGroup").value="";save();renderGroups();refreshSelects();refreshPOProductOptions()};
 $("searchGroup").oninput=renderGroups;
+document.addEventListener("change",e=>{if(e.target.dataset.grouptype){const g=groups.find(x=>x.name===e.target.dataset.grouptype);if(g){g.type=e.target.value;save();renderGroups();refreshPOProductOptions();}}});
 $("historySearch").oninput=renderHistory;
 $("saveReportBtn").onclick=saveCurrentReport;
 $("clearHistoryBtn").onclick=()=>{if(history.length&&confirm("Hapus seluruh riwayat laporan?")){history=[];saveHistory();renderHistory()}};
@@ -360,6 +410,6 @@ $("resetBtn").onclick=()=>{if(!confirm("Kosongkan laporan saat ini?"))return;pro
 $("themeBtn").onclick=()=>{document.body.classList.toggle("dark");localStorage.setItem("dr_dark",document.body.classList.contains("dark"));$("themeBtn").textContent=document.body.classList.contains("dark")?"☀ Terang":"☾ Gelap"};
 if(localStorage.getItem("dr_dark")==="true"){$("themeBtn").textContent="☀ Terang";document.body.classList.add("dark")}
 $("date").value=new Date().toLocaleDateString("en-CA");
-refreshSelects();renderGroups();renderProduction();renderHistory();renderPODraft();renderPO();
+refreshSelects();renderGroups();renderProduction();renderHistory();renderPODraft();renderPO();showPOPane("list");
 </script>
 </body></html>
